@@ -1,0 +1,44 @@
+{
+  "title": "Theory of Generated Space — Superconductivity closure: a TGP-structured T_c formula across five families",
+  "description": "<p>Preprint and supporting numerical material for the TGP superconductivity-closure paper, a companion to the TGP core paper (Zenodo DOI: 10.5281/zenodo.19670324). The paper applies the substrate-field framework of TGP to the superconducting Tc: it derives a closed-form T_c expression calibrated on a five-d-metal subset, extends it across cuprates, MgB&#x2082;, hydrides and A15, and states explicit open sub-problems (Ce/Kondo regime, &radic;n scaling). Structural coefficients &kappa;_TGP &asymp; 2.012 (spin-fluctuation coupling), &beta; &asymp; 2.527 (magnetic blocking) and &alpha;_PB &asymp; 0.2887 &mu;_B&#x207B;&#xB2; (Abrikosov-Gorkov pair-breaking) are reported alongside the cross-sector universal constant c_TGP = 1/(4&pi;) that reappears in the liquid-viscosity sector. The repository contains the paper source, compiled PDF, and the two numerical folders that are directly cited: superconductivity_closure/ (Tc formula, candidate scans, P6/P7 validation) and liquid_viscosity/ (&eta;/s bound recovering the Kovtun-Son-Starinets floor).</p>",
+  "creators": [
+    {
+      "name": "Serafin, Mateusz",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "keywords": [
+    "superconductivity",
+    "critical temperature",
+    "spin fluctuations",
+    "pair breaking",
+    "generated space",
+    "TGP",
+    "scalar field",
+    "Kovtun-Son-Starinets",
+    "viscosity bound",
+    "theoretical physics"
+  ],
+  "license": "CC-BY-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.19670324",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/Stefan13610/tgp-core-paper",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/Stefan13610/TGP",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

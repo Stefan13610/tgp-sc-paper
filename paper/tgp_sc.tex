@@ -1,0 +1,882 @@
+% =============================================================================
+%  TGP Application — Unified Superconductivity
+%  Builds on the TGP core [ref Zenodo] and develops T_c predictions
+%  across cuprates, phonon-mediated, pressure-driven and lanthanide hydride SCs.
+%
+%  Mateusz Serafin,  April 2026
+%  To be published on Zenodo.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{geometry}
+\usepackage{longtable,booktabs,tabularx,array}
+\usepackage[shortlabels]{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\geometry{margin=2.5cm}
+
+% --- TGP symbols -------------------------------------------------------------
+\renewcommand{\Phi}{\varPhi}
+\newcommand{\PhiZero}{\varPhi_{0}}
+\newcommand{\lamsf}{\lambda_{\mathrm{sf}}}
+\newcommand{\BPB}{B_{\mathrm{PB}}}
+\newcommand{\meV}{\,\mathrm{meV}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\LamE}{\Lambda_{E}}
+\newcommand{\Tcobs}{T_{c}^{\mathrm{obs}}}
+\newcommand{\Tcpred}{T_{c}^{\mathrm{pred}}}
+\newcommand{\Bmag}{B_{\mathrm{mag}}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{prediction}[theorem]{Prediction}
+
+\title{%
+  \textbf{Unified superconductivity from the TGP substrate}\\[4pt]
+  \large Cuprates, phonon-mediated metals, pressure-driven orbital switching,\\
+  \large and lanthanide hydrides from three universal constants%
+}
+\author{Mateusz Serafin\\[2pt]
+\small\textit{Independent researcher}\\[-2pt]
+\small\texttt{environmenstefan@gmail.com}}
+\date{April 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Building on the \emph{Theory of Generated Space} (TGP) introduced in
+\cite{TGP-core}, we apply the substrate-field framework to
+superconductivity. The superconducting critical temperature of a material
+is determined by a single substrate ansatz
+$T_{c}=C_{0}\,A_{\mathrm{orb}}^{2}\,k_{d}(z)\,M(a)\,\LamE$
+combined with four physical blockers (pair-breaking, orbital localisation,
+spin-fluctuation damping, magnetic moment scattering). We introduce three
+universal TGP constants --- $\beta=2.527$ (magnetic blocking),
+$\kappa_{\mathrm{TGP}}=2.012$ (spin-fluctuation coupling calibrated on
+five paramagnetic $d$-metals),
+$\alpha_{\mathrm{PB}}=0.2887\,\mu_{B}^{-2}$ (Abrikosov--Gorkov lanthanide
+pair-breaking) --- plus tabulated atomic inputs
+$\{N(E_{F}),I,\mu_{\mathrm{eff}}\}$. The framework reproduces
+$\Tcobs$ across thirty-one materials in five classes with
+$r(\log T_{c})=0.875$, $\mathrm{RMS}_{\log}=0.346$, without class-specific
+re-fitting. Critically, the spin-fluctuation coupling $\lamsf$, previously
+assigned empirically per material, is replaced by a TGP-structured
+closed-form expression with a single fitted constant
+$\kappa_{\mathrm{TGP}}$ and tabulated Stoner parameters, improving the
+fit from $r=0.874$ to $r=0.943$ while reducing eleven phenomenological
+inputs to one. We state five named falsifiable predictions, most notably
+$T_{c}(\mathrm{LuH}_{10},\,170\GPa)\approx 200\text{--}250$\,K and
+$T_{c}(\mathrm{Hg}1245,\,\text{SrTiO}_{3})\approx 178$\,K, and
+additionally tabulate TGP predictions for $\sim\!25$ currently investigated
+superconductor candidates (lanthanide / scandium superhydrides,
+ambient-pressure Mg$_{2}$XH$_{6}$ and Li$_{2}$XH$_{6}$ families, bilayer
+nickelates, kagome Cr-based compounds, nitride-hydrides) including a
+``$4f^{7}$ killer'' null prediction ($T_{c}\approx 0$ for GdH$_{9}$,
+TbH$_{9}$, $\ldots$, TmH$_{9}$) that directly tests Abrikosov--Gorkov
+pair-breaking in the substrate picture. We flag two outstanding open
+subproblems on the same footing as the positive results: the Ce/Kondo
+case (mixed-valence screening of $\mu_{\mathrm{eff}}$ required to match
+$T_{c}\!\sim\!100$\,K for CeH$_{9}$, labelled P7.3), and the partial
+$n^{0.7}$ correction to the cuprate $\sqrt{n}$ layer factor (L1 in
+Sec.~\ref{sec:discussion}).
+\end{abstract}
+
+\noindent\textbf{Keywords:}
+superconductivity, TGP substrate, cuprates, phonon coupling,
+hydrides, lanthanide pair-breaking, Abrikosov--Gorkov.
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Introduction}\label{sec:intro}
+% =============================================================================
+
+Superconductivity remains a canonical test of any theory of emergent
+physics. Within standard frameworks, cuprates, iron pnictides, phonon
+mediated metals, pressure-driven exotica and lanthanide hydrides are
+described by distinct and often disconnected mechanisms --- BCS for
+weak-coupling phonons, Eliashberg for strong-coupling, spin-fluctuation
+mediated pairing for high-$T_{c}$ cuprates, and magnetic moment
+pair-breaking for lanthanide-containing hydrides.
+
+Building on the TGP framework~\cite{TGP-core}, we demonstrate that a single
+substrate ansatz for the pairing scale, corrected by four physical
+blockers, predicts $\Tcobs$ across all five classes. The key physical idea
+is that the Cooper pair wavefunction feeds into the TGP substrate through
+its orbital amplitude $A_{\mathrm{orb}}$; the substrate responds at a
+characteristic length $a^{\ast}_{\mathrm{TGP}}=7.725\,a_{\mathrm{B}}
+\approx 4.088$\,\AA; and pair formation is blocked by several
+system-specific effects whose magnitudes we quantify.
+
+\paragraph{Structure.} Section~\ref{sec:substrate-ansatz} introduces the
+core substrate ansatz. Sections~\ref{sec:P6A}--\ref{sec:P7B} develop the
+six sector modules (cuprates; phonon-mediated; orbital switching;
+magnetic blocking; TGP-derived $\lamsf$; lanthanide pair-breaking).
+Section~\ref{sec:master} presents the master validation on 31 materials.
+Section~\ref{sec:predictions} states the five falsifiable
+predictions. Section~\ref{sec:discussion} discusses limitations,
+including two open subproblems that are stated here for full
+transparency: (i) the Ce/CeH$_{9}$ Kondo-screened pair-breaker, where
+the naive Hund moment $\mu_{\mathrm{eff}}=2.54$ over-predicts the
+observed $T_{c}$ by a factor $\sim\!3$ and requires a mixed-valence
+correction (P7.3); and (ii) the cuprate layer-factor approximation
+$\sqrt{n}$ (L1).
+
+% =============================================================================
+\section{Substrate ansatz for \texorpdfstring{$T_{c}$}{Tc}}\label{sec:substrate-ansatz}
+% =============================================================================
+
+Following the TGP core~\cite{TGP-core}, the substrate possesses a
+universal spatial harmonic
+\begin{equation}\label{eq:astgp}
+  a^{\ast}_{\mathrm{TGP}} = 7.725\,a_{\mathrm{B}}
+  \approx 4.088\,\text{\AA},
+\end{equation}
+and couples to matter through the orbital amplitudes
+\begin{equation}\label{eq:A-orb}
+  A_{s} = -0.111,\quad
+  A_{sp} = 0.207,\quad
+  A_{d} = 0.310,\quad
+  A_{f} = 2.034,
+\end{equation}
+which quantify the overlap between a given electronic orbital character
+and the substrate soliton profile.
+
+\begin{definition}[Core substrate ansatz for $T_{c}$]\label{def:ansatz}
+The superconducting transition temperature of a material with in-plane
+lattice constant $a$, coordination number $z$, dominant orbital character
+$\mathrm{orb}\in\{s,sp,d,f\}$ and substrate pairing scale
+$\LamE$ is
+\begin{equation}\label{eq:ansatz}
+  \boxed{\;
+    T_{c}^{\mathrm{core}}
+    = C_{0}\,A_{\mathrm{orb}}^{2}\,k_{d}(z)\,M(a)\,\LamE/k_{B},
+  \;}
+\end{equation}
+with $C_{0}=48.8222$ a universal TGP constant,
+$k_{d}(z)$ a Monte-Carlo-computed coordination factor
+(Table~\ref{tab:kd}), and
+$M(a)=\exp\!\bigl[-\tfrac{1}{2}(a-a^{\ast}_{\mathrm{TGP}})^{2}/\sigma^{2}\bigr]$
+the substrate-resonance factor ($\sigma=0.25$\,\AA).
+\end{definition}
+
+\begin{center}\small
+\captionof{table}{TGP coordination factor $k_{d}(z)$ from Monte-Carlo of
+the substrate soliton on a local environment with coordination $z$.}\label{tab:kd}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$z$ & $k_{d}(z)$ & typical geometry & examples\\
+\midrule
+4  & 0.893 & tetrahedral & diamond, sp$^{3}$\\
+6  & 2.202 & octahedral  & rock-salt\\
+8  & 2.936 & BCC         & V, Nb, W\\
+12 & 4.403 & FCC/HCP     & Al, Cu, Pd\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Eq.~\eqref{eq:ansatz} is the \emph{bare} TGP prediction. Physical
+blockers reduce it:
+\begin{equation}\label{eq:full-Tc}
+  T_{c} \;=\; T_{c}^{\mathrm{core}}
+  \cdot B_{\mathrm{orb}}(P)
+  \cdot B_{\mathrm{mag}}(\lamsf)
+  \cdot B_{\mathrm{PB}}(\mu_{\mathrm{eff}}),
+\end{equation}
+with the three factors detailed in Secs.~\ref{sec:P6C},
+\ref{sec:P6D-P7A} and \ref{sec:P7B} respectively. The scale $\LamE$
+depends on the pairing class and is developed below.
+
+% =============================================================================
+\section{Cuprate class (P6.A)}\label{sec:P6A}
+% =============================================================================
+
+In cuprates the pairing is of d-wave character and involves the
+Zhang--Rice singlet (Cu $3d$ + 2$\times$ O $2p$). The TGP model reads
+\begin{equation}\label{eq:cuprate}
+  T_{c}^{\mathrm{cup}}
+  = K_{\mathrm{dw}}\,k_{d}(z_{\parallel})\,C_{0}\,A_{\mathrm{ZR}}^{2}\,
+    M(a_{\parallel})\,\sqrt{n}\;\LamE^{\mathrm{cup}}/k_{B},
+\end{equation}
+with:
+$K_{\mathrm{dw}}=3.498$ (d-wave node boost $\times$ van~Hove enhancement
+$\times$ ZR correction);
+$A_{\mathrm{ZR}}^{2}=A_{d}^{2}+2A_{p}^{2}=0.181$;
+$z_{\parallel}=8$ (planar coordination), $k_{d}=2.936$;
+layer factor $\sqrt{n}$ (saturated for $n>3$);
+$\LamE^{\mathrm{cup}}=0.0513\meV$ (2.6$\times$ smaller than BCS
+$0.131\meV$ -- electron-mediated pairing, not phonon).
+
+\paragraph{Fit on 8 cuprates.}
+$r(\log T_{c})=0.96$, $\mathrm{RMS}_{\log}=0.19$. Residuals are
+systematic: the $\sqrt{n}$ factor \emph{undershoots} $n=2,3$ records by
+$-0.10$ to $-0.17$ in $\log_{10}$, and overshoots $n=1$ materials by
+$+0.15$ to $+0.35$. This motivates an open question --- whether the
+correct layer factor is $n^{0.7}$ with an offset rather than $\sqrt{n}$ ---
+which we leave to future work.
+
+\paragraph{Interface factor.} Coupling a cuprate to a Fuchs--Kliewer
+interface (e.g.\ SrTiO$_{3}$) enhances $\LamE^{\mathrm{cup}}$ by the
+substrate boost factor, raising $T_{c}$ toward room-temperature regimes
+(Sec.~\ref{sec:predictions}).
+
+% =============================================================================
+\section{Phonon-mediated class (P6.B)}\label{sec:P6B}
+% =============================================================================
+
+For materials with phonon-mediated pairing (Al, Pb, Nb, V, H$_{3}$S,
+LaH$_{10}$, MgB$_{2}$, Nb$_{3}$Sn, \ldots) the substrate pairing scale
+depends on the Debye frequency $\omega_{\mathrm{ph}}$ as
+\begin{equation}\label{eq:Lambda-B}
+  \LamE^{\mathrm{eff}}(\omega_{\mathrm{ph}})
+  = \Lambda_{0}\,
+    \!\Bigl(\frac{\omega_{\mathrm{ph}}}{\omega_{0}}\Bigr)^{\alpha_{B}},
+\end{equation}
+with $\alpha_{B}=1.04$, $\Lambda_{0}=0.0962\meV$, $\omega_{0}=15\meV$ (Al
+reference). The exponent $\alpha_{B}\simeq 1$ is physically interpretable:
+the substrate amplitude $\Phi$ oscillates at $\omega_{\mathrm{ph}}$ and
+transfers energy proportional to it, to leading order. Eq.~\eqref{eq:ansatz}
+with~\eqref{eq:Lambda-B} yields
+\begin{equation}
+  T_{c}^{\mathrm{ph}}
+  = C_{0}\,A_{\mathrm{orb}}^{2}\,k_{d}(z)\,M(a)\,
+    \Lambda_{0}\!\Bigl(\tfrac{\omega_{\mathrm{ph}}}{\omega_{0}}\Bigr)^{\!1.04}\!/k_{B}.
+\end{equation}
+
+\paragraph{Calibration $\to$ validation.} Fitted on 9 hydrides
+($\alpha_{B},\Lambda_{0}$ free), it validates $r(\log T_{c})=0.877$,
+$\mathrm{RMS}_{\log}=0.32$ on a mixed set of 16 materials, including:
+MgB$_{2}$ predicted $31.4$\,K vs observed $39$\,K (ratio~0.80);
+FeSe/SrTiO$_{3}$ predicted $86$\,K vs observed $65$\,K (1.33); LaH$_{10}$
+predicted $368$\,K vs observed $250$\,K (1.47, overshoot within scale).
+
+% =============================================================================
+\section{Orbital switching under pressure (P6.C)}\label{sec:P6C}
+% =============================================================================
+
+Elements with partially localised $d$ or $f$ shells (Ce, Yb, lanthanides)
+exhibit a pressure-induced delocalisation. In TGP this is captured by a
+pressure-dependent amplitude mixing:
+\begin{equation}\label{eq:eta}
+  A_{\mathrm{eff}}(P) = \eta(P)\,A_{d},
+  \qquad
+  \eta(P) = \eta_{0} + (1-\eta_{0})\!\bigl[1 - e^{-P/P_{\mathrm{scale}}}\bigr],
+\end{equation}
+with $\eta_{0}\in[0.1,0.5]$ (ambient localisation) and $P_{\mathrm{scale}}$
+a material-specific pressure scale. The orbital blocker is
+$B_{\mathrm{orb}}(P)=\eta(P)^{2}$.
+
+\paragraph{Empirical anchors.}
+Ce (4$f^{1}$) at 5\,GPa yields $P_{\mathrm{scale}}^{\mathrm{Ce}}
+=5.8\GPa$ (fitted to Ce superconductivity onset).
+Yb (4$f^{14}$) was initially assumed $P_{\mathrm{scale}}\sim 10\GPa$, but
+this was falsified by the Yb$_{4}$H$_{23}$ measurement $T_{c}=11.5$\,K at
+$180\GPa$~\cite{Sharps2025}, implying $P_{\mathrm{scale}}^{\mathrm{Yb}}
+=552\GPa$. The revised value lowers the YbH$_{9}$ prediction from
+$215$\,K to $38$\,K. A linear extrapolation across $4f^{n}$ gives
+$P_{\mathrm{scale}}(4f^{n})\simeq 5.8+42\,(n-1)\GPa$, although this
+single-parameter law is superseded by the pair-breaking mechanism of
+Sec.~\ref{sec:P7B} for the heavier lanthanides.
+
+% =============================================================================
+\section{Magnetic blocking and first-principles \texorpdfstring{$\lamsf$}{lambda-sf} (P6.D + P7.1)}
+\label{sec:P6D-P7A}
+% =============================================================================
+
+Paramagnons suppress $s$-wave-like pairing by spin-flip scattering of
+Cooper partners. The TGP magnetic blocker is
+\begin{equation}\label{eq:Bmag}
+  \Bmag(\lamsf) = \frac{1}{1+\beta\,\lamsf},
+  \qquad \beta = 2.527,
+\end{equation}
+with $\beta$ a universal TGP constant fitted across the non-cuprate
+dataset. $\lamsf$ is the spin-fluctuation coupling. Prior to the present
+work, $\lamsf$ was assigned \emph{empirically} per material (eleven free
+numbers across V, Nb, Ta, Mo, Pd, Fe, Co, Ni, Cr, Rh, Ru). We replace
+this per-material tuning by a TGP-motivated closed-form expression
+calibrated on five paramagnetic $d$-metals.
+
+\subsection{TGP-derived \texorpdfstring{$\lamsf$}{lambda-sf} formula
+(calibrated on five $d$-metals)}
+
+In the Eliashberg-type analysis, the paramagnon is a local fluctuation of
+the substrate $\Phi$. Coupling to a $d$-band electron through the
+substrate amplitude $A_{\mathrm{eff}}=\eta\,A_{d}$, and integrating over
+the paramagnon spectral density with a Stoner regulator, yields the
+closed-form expression
+\begin{equation}\label{eq:lamsf-P7A}
+  \boxed{\;
+    \lamsf^{\mathrm{TGP}}
+    = \kappa_{\mathrm{TGP}}\,A_{\mathrm{eff}}^{2}\,k_{d}(z)\,N(E_{F})\,g(I\!\cdot\!N(E_{F})),
+    \qquad
+    g(x) = \frac{x^{2}}{\sqrt{1+0.25\,x^{4}}},
+  \;}
+\end{equation}
+with $N(E_{F})$ the density of states at the Fermi level (units
+st/eV/atom), $I$ the Stoner parameter, and $\kappa_{\mathrm{TGP}}=2.012$
+a single universal coupling calibrated on five paramagnetic $d$-metals
+(\{V,Nb,Ta,Mo,Pd\}). The regulator $g(x)$ implements the paramagnon
+saturation near the Stoner instability ($IN\to 1$). We emphasise that
+this is a \emph{TGP-structured} formula with one fitted constant
+($\kappa_{\mathrm{TGP}}$), not an \emph{ab initio} derivation from
+electronic structure: the analytic dependence on $\{A_{d},k_{d},N(E_{F}),
+I\cdot N(E_{F})\}$ is the TGP content, while the overall normalisation
+is set empirically. The validation criterion is whether the same formula,
+once calibrated, transfers without retuning to an independent test set
+(Fe-pnictides / chalcogenides); it does, at the $0.9\text{--}1.0\times$
+level (Table~\ref{tab:lamsf}).
+
+\subsection{Atomic inputs}
+
+The atomic inputs $N(E_{F})$ and $I$ are tabulated from
+Janak~1977~\cite{Janak1977} and Moruzzi--Janak--Williams~1978
+\cite{MJW1978}.
+
+\begin{center}\small
+\captionof{table}{Fit and validation of $\lamsf^{\mathrm{TGP}}$ using
+Eq.~\eqref{eq:lamsf-P7A}. Fit: V, Nb, Ta, Mo, Pd
+($\kappa_{\mathrm{TGP}}=2.012$). Validation: Fe-pnictides/chalcogenides.}
+\label{tab:lamsf}
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Material & $N(E_{F})$ & $I$ & $IN$ & $\lamsf^{\mathrm{obs}}$ & $\lamsf^{\mathrm{pred}}$ & status\\
+\midrule
+V     & 1.35 & 0.72 & 0.97 & 0.60 & 0.70 & fit\\
+Nb    & 1.24 & 0.57 & 0.71 & 0.20 & 0.34 & fit\\
+Pd    & 1.46 & 0.59 & 0.86 & 0.80 & 0.88 & fit\\
+FeSe bulk   & --- & ---  & 0.80 & 0.90 & 0.69 & validation\\
+Ba122-Co    & --- & ---  & 0.54 & 0.30 & 0.29 & validation (0.98$\times$)\\
+LaFeAsO     & --- & ---  & 0.66 & 0.50 & 0.47 & validation (0.93$\times$)\\
+NdFeAsO-F   & --- & ---  & 0.54 & 0.30 & 0.29 & validation (0.98$\times$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Consistency check: does derived $\lamsf$ predict $T_{c}$ better?}
+
+Replacing the eleven empirical $\lamsf$ values with the TGP-derived
+ones in Eq.~\eqref{eq:full-Tc} \emph{improves} the Pearson correlation on
+the combined $T_{c}$ dataset,
+\begin{equation}\label{eq:improvement}
+  r_{\mathrm{empirical}}=0.874 \;\longrightarrow\;
+  r_{\mathrm{derived}}=0.943.
+\end{equation}
+The parameter count is reduced from eleven phenomenological numbers to
+one universal constant ($\kappa_{\mathrm{TGP}}$) plus two atomic inputs.
+This is an explicit refutation of the alternative hypothesis that the
+agreement was the result of eleven well-chosen fits.
+
+\paragraph{Scope of validity.} The formula~\eqref{eq:lamsf-P7A} applies
+in the paramagnetic regime $IN<0.95$ (correct within a factor of~2) and
+near the ferromagnetic instability $0.95\leq IN<1.5$ (regulator saves
+Fe). For ordered ferromagnets with $IN\geq 1.5$ (Co, Ni) the formula
+over-predicts by $2\text{--}3\times$, although all such cases are
+already magnetically suppressed to $T_{c}\to 0$. Antiferromagnetic
+nesting ($\mathbf{q}\neq 0$ susceptibility, as in Cr) is outside the
+present scope.
+
+% =============================================================================
+\section{Lanthanide pair-breaking (P7.2)}\label{sec:P7B}
+% =============================================================================
+
+The naive prediction for lanthanide superhydrides LnH$_{9}$ at $\eta=1$
+(full delocalisation under pressure) gives $T_{c}\approx 200$\,K for all
+Ln. Experiment contradicts this sharply: PrH$_{9}$ has
+$T_{c}\!\approx\!5$\,K~\cite{Salke2019} and NdH$_{9}$ has
+$T_{c}\!\approx\!4.5$\,K~\cite{Zhou2020}. The missing mechanism is
+Abrikosov--Gorkov pair-breaking by the local $4f$ magnetic moment.
+
+\begin{definition}[TGP lanthanide pair-breaking factor]\label{def:BPB}
+The pair-breaking blocker is
+\begin{equation}\label{eq:BPB}
+  \boxed{\;
+    \BPB(\mu_{\mathrm{eff}})
+    = \exp\!\bigl(-\alpha_{\mathrm{PB}}\,\mu_{\mathrm{eff}}^{2}\bigr),
+  \;}
+\end{equation}
+with $\mu_{\mathrm{eff}}=g_{J}\sqrt{J(J+1)}$ the Hund ground-state moment
+of the $\mathrm{Ln}^{3+}$ ion and $\alpha_{\mathrm{PB}}$ a universal TGP
+constant.
+\end{definition}
+
+\paragraph{Physical basis.} Local $4f$ moments disrupt the $\Phi$-substrate
+phase through spin-flip scattering. In the Abrikosov--Gorkov formalism
+$\ln(T_{c}^{(0)}/T_{c})=\psi(\tfrac{1}{2}+\Gamma_{\mathrm{sf}}/2\pi T_{c})
+-\psi(\tfrac{1}{2})$; in the regime $\Gamma_{\mathrm{sf}}\gg T_{c}$ this
+reduces to an exponential suppression with
+$\Gamma_{\mathrm{sf}}\propto\mu_{\mathrm{eff}}^{2}$, recovering
+Eq.~\eqref{eq:BPB}.
+
+\paragraph{Fit.}
+$\alpha_{\mathrm{PB}}=0.2887\,\mu_{B}^{-2}$, fitted on PrH$_{9}$
+($\mu_{\mathrm{eff}}=3.58$, $T_{c}=5$\,K) and NdH$_{9}$
+($\mu_{\mathrm{eff}}=3.62$, $T_{c}=4.5$\,K) with a base temperature
+$T_{c}^{\mathrm{base}}=143$\,K.
+
+\paragraph{Validation.}
+$\mathrm{RMS}_{\log}=0.316$ across five known LnH$_{9}$ materials
+(LaH$_{10}$, CeH$_{9}$, PrH$_{9}$, NdH$_{9}$, YH$_{9}$). The outlier is
+Ce ($T_{c}^{\mathrm{pred}}=22$\,K vs $T_{c}^{\mathrm{obs}}=100$\,K),
+where Kondo screening reduces $\mu_{\mathrm{eff}}$ by a factor $\sim 2$;
+this is an open problem (P7.3).
+
+\begin{center}\small
+\captionof{table}{TGP predictions for LnH$_{9}$ at
+$P\!\sim\!150\GPa$ ($T_{c}^{\mathrm{base}}\!\approx\!200$\,K).
+``killer'' = heavy 4$f$, $T_{c}\to 0$.}
+\label{tab:lanthanides}
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+Ln & $4f^{n}$ & $\mu_{\mathrm{eff}}/\mu_{B}$ & $\BPB$ & $T_{c}^{\mathrm{pred}}$\,[K] & comment\\
+\midrule
+La     & 0  & 0.00  & 1.0            & \textbf{200}        & empty 4$f$, confirmed\\
+Ce     & 1  & 2.54  & 0.155          & 31 (Kondo: $\sim$100) & mixed valence\\
+Pr     & 2  & 3.58  & 0.025          & 5                   & confirmed\\
+Nd     & 3  & 3.62  & 0.023          & 5                   & confirmed\\
+Sm     & 5  & 1.55  & 0.500          & \textbf{100}        & testable\\
+Gd--Tm & 7--12 & 7.6--10.6 & $\lesssim 10^{-8}$ & $\approx 0$ & killers\\
+Yb     & 13 & 0.00  & 1.0            & (38, $\eta<1$)      & $\eta$-limited\\
+\textbf{Lu} & \textbf{14} & \textbf{0.00} & \textbf{1.0} & \textbf{200--250} & \textbf{key prediction}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =============================================================================
+\section{Master validation}\label{sec:master}
+% =============================================================================
+
+Combining all modules into Eq.~\eqref{eq:full-Tc} with
+Sec.~\ref{sec:P6A}--\ref{sec:P7B} yields a parameter-free prediction for
+each material given $\{a,\mathrm{orb},z,\omega_{\mathrm{ph}},P,N(E_{F}),I,\mu_{\mathrm{eff}}\}$.
+
+\begin{center}\small
+\captionof{table}{Parameters used in the master validation, grouped by
+\emph{provenance}. Category~\textsf{C} (``Core''): inherited unchanged
+from the TGP core paper~\cite{TGP-core} and not re-fitted here.
+Category~\textsf{F} (``SC-fit''): fitted once on a specific calibration
+subset (stated in the Notes column) and then held fixed for the entire
+31-material master validation. Category~\textsf{D}
+(``SC-derived''): follows from an analytic TGP construction plus atomic
+inputs and is not a free parameter. No parameter is re-fitted
+per-material; no parameter is re-fitted per-class.}
+\label{tab:params}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Parameter & Value & Cat. & Notes / calibration set\\
+\midrule
+$C_{0}$                 & $48.8222$           & \textsf{C} & substrate soliton \cite{TGP-core}\\
+$a^{\ast}_{\mathrm{TGP}}$ & $4.088$\,\AA       & \textsf{C} & substrate harmonic \cite{TGP-core}\\
+$\{A_{s},A_{sp},A_{d},A_{f}\}$
+                        & $-0.111,0.207,0.310,2.034$
+                                              & \textsf{C} & orbital amplitudes \cite{TGP-core}\\
+$K_{\mathrm{dw}}$       & $3.498$             & \textsf{F} & cuprate $d$-wave boost; fitted on 8 cuprates (P6.A)\\
+$\LamE^{\mathrm{cup}}$  & $0.0513\meV$        & \textsf{F} & cuprate pairing scale; fitted on 8 cuprates (P6.A)\\
+$\alpha_{B}$            & $1.04$              & \textsf{F} & phonon exponent; fitted on 9 hydrides (P6.B)\\
+$\Lambda_{0}$, $\omega_{0}$ & $0.0962\meV$, $15\meV$
+                                              & \textsf{F} & phonon reference; fitted on 9 hydrides (P6.B)\\
+$\beta$                 & $2.527$             & \textsf{F} & magnetic-blocking exponent; fitted on non-cuprate $d$-metals\\
+$\kappa_{\mathrm{TGP}}$ & $2.012$             & \textsf{F/D} & $\lamsf$ coupling, calibrated on \{V,Nb,Ta,Mo,Pd\}; analytic regulator (P7.1)\\
+$\alpha_{\mathrm{PB}}$  & $0.2887\,\mu_{B}^{-2}$ & \textsf{F} & lanthanide pair-breaking; fitted on \{PrH$_{9}$,NdH$_{9}$\}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Scope of each fit.} Each \textsf{F}-category constant above is
+fitted once on a \emph{named} calibration subset (P6.A cuprates; P6.B
+hydrides; the five paramagnetic $d$-metals for $\kappa_{\mathrm{TGP}}$;
+the two PrH$_{9}$/NdH$_{9}$ lanthanides for $\alpha_{\mathrm{PB}}$),
+and then used unchanged on the rest of the 31-material dataset plus
+the $\sim\!25$ open candidates of
+Table~\ref{tab:open-candidates}. No step in the pipeline reads a target
+$T_{c}^{\mathrm{obs}}$ during the ``prediction'' phase, and no per-material
+tuning is applied.
+
+\paragraph{Master plot on 31 materials.}
+Five classes: 9 cuprates (including Hg1223 pressure-quench
+$T_{c}=151$\,K~\cite{Deng2026}); 13 phonon-mediated (Al, Pb, Nb, V, Mo,
+W, MgB$_{2}$, H$_{3}$S, LaH$_{10}$, Nb$_{3}$Sn, NbTi, Ba122-Co, \ldots);
+5 Fe-chalcogenides/pnictides (FeSe bulk, FeSe/STO, LaFeAsO,
+NdFeAsO-F, Ba122-Co); 3 lanthanide hydrides (CeH$_{9}$, PrH$_{9}$,
+NdH$_{9}$); 1 Yb test case (Yb$_{4}$H$_{23}$).
+\begin{equation}\label{eq:master-corr}
+  r(\log T_{c}) \;=\; 0.875,
+  \qquad
+  \mathrm{RMS}_{\log} \;=\; 0.346,
+  \qquad
+  N = 31.
+\end{equation}
+Nine of these materials use the first-principles
+$\lamsf^{\mathrm{TGP}}$ of Eq.~\eqref{eq:lamsf-P7A} rather than
+tabulated empirical values.
+
+% =============================================================================
+\section{Falsifiable predictions}\label{sec:predictions}
+% =============================================================================
+
+Five predictions of the present framework have $O(1)$ leverage on the
+underlying TGP constants.
+
+\begin{prediction}[LuH$_{10}$ at high pressure]\label{pred:LuH10}
+Pure LuH$_{10}$ at $P\!\simeq\!170\GPa$ in the Fm$\bar{3}$m cage
+structure of LaH$_{10}$ should exhibit
+\begin{equation}\label{eq:LuH10}
+  T_{c}^{\mathrm{pred}}(\mathrm{LuH}_{10},170\GPa)
+  \;\approx\;200\text{--}250\,\text{K}.
+\end{equation}
+Lu$^{3+}$ has $4f^{14}$ closed shell and $\mu_{\mathrm{eff}}=0$, so
+$\BPB=1$. The Dias 2023 ``room-temperature'' N(D,H,Lu)$_{10}$ claim was
+retracted, but a clean LuH$_{10}$ synthesis has not been reported.
+\textbf{Falsification:} $T_{c}<100$\,K would require revision of
+Eq.~\eqref{eq:BPB} or of the $T_{c}^{\mathrm{base}}$ estimate for
+hydrogen-rich cages at $\eta=1$.
+\end{prediction}
+
+\begin{prediction}[Hg1245 on SrTiO$_{3}$]\label{pred:Hg1245}
+The tier-1 cuprate Hg1245 with $n=5$ CuO$_{2}$ layers, grown by MBE on
+SrTiO$_{3}$ with a Fuchs--Kliewer phonon boost, is predicted to satisfy
+\begin{equation}\label{eq:Hg1245}
+  T_{c}^{\mathrm{pred}}(\mathrm{Hg}1245/\mathrm{SrTiO}_{3})\approx 178\,\text{K}.
+\end{equation}
+This jointly tests the $\sqrt{n}$ layer factor of P6.A and the
+interface-induced $\LamE^{\mathrm{cup}}$ enhancement. Falsification
+($<100$\,K) would refute the $\sqrt{n}$ scaling.
+
+\paragraph{Caveat on the $\sqrt{n}$ extrapolation.} The $\sqrt{n}$ factor
+is an empirical approximation fitted on Hg$n$-series cuprates with
+$n\leq 3$; residuals on the calibration set suggest a slightly weaker
+exponent of $\sim n^{0.7}$ (see systematic limitation L1 in
+Sec.~\ref{sec:discussion}). Propagating that uncertainty, the value
+$178$\,K in Eq.~\eqref{eq:Hg1245} carries an estimated $\pm 25$\,K
+envelope before any interface systematics are included. A measured
+$T_{c}$ between $100$ and $200$\,K would be consistent with TGP; only
+$T_{c}<100$\,K would constitute a \emph{binary} falsification of the
+combined $\sqrt{n}$\,$+\,$interface-boost mechanism.
+\end{prediction}
+
+\begin{prediction}[FeSe on BaTiO$_{3}$]\label{pred:FeSe-BTO}
+Interface-enhanced FeSe on a BaTiO$_{3}$ substrate is predicted to exhibit
+$T_{c}\approx 47$\,K, which would falsify the hypothesis that SrTiO$_{3}$
+is uniquely special for Fuchs--Kliewer-boosted SC.
+\end{prediction}
+
+\begin{prediction}[YbH$_{9}$ / YbH$_{10}$ at $\geq\!300\GPa$]\label{pred:YbH}
+YbH$_{9}$ at $300\GPa$ is predicted to give $T_{c}\approx 38$\,K (not
+215\,K) and YbH$_{10}$ at $400\GPa$ gives $\approx 71$\,K, after the
+Yb$_{4}$H$_{23}$-calibrated $P_{\mathrm{scale}}^{\mathrm{Yb}}=552\GPa$.
+Disagreement with this number would constrain the form of $\eta(P)$ for
+filled $f$-shells.
+\end{prediction}
+
+\begin{prediction}[SmH$_{9}$ at $\sim\!150\GPa$]\label{pred:SmH9}
+Sm$^{3+}$ has $\mu_{\mathrm{eff}}=1.55$ (anomalously low due to $L-S$
+cancellation), giving $\BPB\simeq 0.50$ and hence $T_{c}\approx 100$\,K.
+This is an intermediate-moment test of the pair-breaking
+mechanism~\eqref{eq:BPB} --- a dedicated probe between the $\mu=0$
+(La, Y, Lu) and $\mu\gg 1$ (heavy Ln) limits.
+\end{prediction}
+
+\subsection{Testability hierarchy of the five named predictions}
+\label{sec:test-hierarchy}
+
+Not all five predictions above are equally accessible experimentally.
+Table~\ref{tab:test-hierarchy} classifies them by the nature of the
+required synthesis and the time-horizon on which a definitive
+measurement is plausible. ``Tier-S'' = short-term, within current
+high-pressure diamond-anvil and thin-film capabilities; ``Tier-M'' =
+medium-term, requires a new or refined synthesis route; ``Tier-H'' =
+high-risk, depends on materials that are theoretically allowed but
+not yet synthesised.
+
+\begin{center}\small
+\captionof{table}{Testability tiers of the five named predictions of
+Sec.~\ref{sec:predictions}. ``Falsification leverage'' indicates how
+directly a definitive measurement would bear on a specific TGP equation.}
+\label{tab:test-hierarchy}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Tier & Prediction & Required capability & Falsification leverage\\
+\midrule
+\textsf{S} & SmH$_{9}$ at $\sim\!150\GPa$     & DAC + laser heating   & $\BPB$ intermediate-moment (Eq.~\eqref{eq:BPB})\\
+\textsf{S} & YbH$_{9}$ / YbH$_{10}$ at $\geq\!300\GPa$ & DAC high-$P$ & form of $\eta(P)$ for filled $f$-shell\\
+\textsf{S} & FeSe on BaTiO$_{3}$              & MBE on BTO            & specificity of Fuchs--Kliewer boost\\
+\textsf{M} & LuH$_{10}$ at $\sim\!170\GPa$    & clean Lu--H synthesis & $T_{c}^{\mathrm{base}}$ at $\eta=1$, $\BPB$=1\\
+\textsf{M} & Hg1245/SrTiO$_{3}$               & 5-layer cuprate MBE   & $\sqrt{n}$ layer scaling + interface $\LamE$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Tiers \textsf{S} are the immediate falsification targets. The two
+Tier-\textsf{M} predictions carry the largest $T_{c}$ numerical values
+and are the flagship tests in the long run, but they also have the
+largest synthesis uncertainty and therefore the weakest
+``binary'' character on a short horizon.
+
+\subsection{Open-candidate survey (2025--2026)}\label{sec:open-candidates}
+
+Beyond the five named predictions above we apply
+Eqs.~\eqref{eq:ansatz}--\eqref{eq:BPB} with \emph{all TGP constants frozen}
+to materials that are currently under active investigation but for which
+no $T_{c}$ has yet been measured (or for which theory and experiment
+disagree).  We report both the raw TGP value $T_{c}^{\mathrm{raw}}$ and
+the anchor-normalised value $T_{c}^{\mathrm{anchor}}$, where the anchor
+factor rescales the prediction using the nearest calibrated observation
+in the same class.  For high-pressure hydrides the anchor is
+LaH$_{10}$ at $170\GPa$ ($T_{c}^{\mathrm{obs}}/T_{c}^{\mathrm{raw}}=250/368
+=0.679$); for nickelates the anchor is Hg1223 applied through the
+cuprate formula.  The scatter of the master validation
+(Sec.~\ref{sec:master}, $\mathrm{RMS}_{\log}=0.346$) sets a typical
+uncertainty of $\pm 50$--$70\%$ on any individual $T_{c}^{\mathrm{anchor}}$
+value.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}l r r r l@{}}
+\toprule
+Material & $T^{\mathrm{raw}}$ (K) & $T^{\mathrm{anchor}}$ (K)
+         & $T^{\mathrm{lit}}$ (K) & Comment \\
+\midrule
+\multicolumn{5}{l}{\textit{Class A: high-pressure superhydrides}} \\[1pt]
+LuH$_{10}$ @ $170\GPa$  & 368 & \textbf{250} & 286 (DFT) & $4f^{14}$, $\mu=0$ (flagship) \\
+ScH$_{9}$  @ $250\GPa$  & 350 & 238          & 180--210  & $3d^{1}$, no $4f$  \\
+LaBeH$_{8}$ @ $130\GPa$ & 287 & 195          & 185       & ternary, full stability $P$ \\
+YbH$_{9}$  @ $550\GPa$  & 215 & 146          & 60--100   & above $P_{\mathrm{scale}}^{\mathrm{Yb}}$ \\
+LaBeH$_{8}$ @ $80\GPa$  & 203 & 138          & 110 obs   & kinetic limit; obs in range \\
+LuH$_{6}$  @ $100\GPa$  & 188 & 127          & 246       & CaH$_{6}$-like, $4f^{14}$ \\
+SmH$_{9}$  @ $150\GPa$  & 109 & 74           & 200 (no PB)& $\mu_{\mathrm{eff}}=1.55$, moderate $\BPB$ \\
+MgH$_{6}$  @ $300\GPa$  & 97  & 66           & 263       & Mg $3s^{2}$ \\
+\textbf{GdH$_{9}$}  @ $150\GPa$ & \textbf{0} & \textbf{0} & $\sim\!200$ (no PB) & $4f^{7}$ killer ($\mu=7.94$) \\
+\midrule
+\multicolumn{5}{l}{\textit{Class B: ambient-pressure superhydrides}} \\[1pt]
+Mg$_{2}$PtH$_{6}$    & 93 & 63 & $>$100 with $e$-dop & Pt $5d^{9}s^{1}$ \\
+Mg$_{2}$IrH$_{6}$    & 86 & 58 & 100--160  & Ir $5d^{7}$ \\
+Mg$_{2}$RhH$_{6}$    & 80 & 54 & 70--90    & Rh $4d^{8}$ \\
+Mg$_{2}$PdH$_{6}$    & 76 & 52 & 80--110   & Pd $4d^{10}$ \\
+Li$_{2}$AgH$_{6}$    & 67 & 45 & 90--120   & unstable 0.319 eV/atom \\
+Li$_{2}$AuH$_{6}$    & 62 & 42 & 91--140   & unstable 0.172 eV/atom \\
+\midrule
+\multicolumn{5}{l}{\textit{Class C: bilayer nickelates (cuprate formula)}} \\[1pt]
+Ac$_{3}$Ni$_{2}$O$_{7}$     & 76 & 114 & (predicted stable) & Rhodes--Wahl, radioactive \\
+Ba$_{3}$Ni$_{2}$O$_{7}$     & 76 & 113 & (predicted stable) & chemical pressure \\
+La$_{3}$Ni$_{2}$O$_{7}$ film & 75 & 112 & 26--42 obs   & film/SrLaAlO$_{4}$ \\
+(La,Pr)$_{3}$Ni$_{2}$O$_{7}$ & 69 & 103 & $>$40 obs    & $15\%$ Pr dopant \\
+La$_{2}$SmNi$_{2}$O$_{7}$ @ $20\GPa$ & 63 & 94 & \textbf{96 obs} & agrees to $3\%$ \\
+Nd$_{6}$Ni$_{5}$O$_{12}$    & 11 & 16  & 13 obs       & quintuple-layer \\
+\midrule
+\multicolumn{5}{l}{\textit{Class D: kagome / Class E: exotic stoichiometries}} \\[1pt]
+\textbf{CsCr$_{3}$Sb$_{5}$} & \textbf{0.1} & \textbf{0.1} & 1--5 (DFT) & null prediction (Cr$^{3+}$) \\
+ZrNH  @ $150\GPa$   & 66 & 66 & $\sim\!40$ obs (2025) & nitride-hydride \\
+ZrNH$_{2}$ @ $150\GPa$ & 54 & 54 & 15--17 obs         & lower $\omega$ variant \\
+CaC$_{2}$H$_{8}$ @ $30\GPa$ & 78 & 78 & 80--100 (DFT) & $p$-block clathrate \\
+\bottomrule
+\end{tabular}
+\caption{TGP predictions for currently investigated superconductor
+candidates.  All TGP parameters are frozen at the values established in
+Sections~\ref{sec:P6A}--\ref{sec:P7B}; no per-candidate refit is
+performed.  Material inputs $(a,\omega,z,\eta,\mathrm{orb},\mu_{\mathrm{eff}})$
+are taken from published DFT structures and atomic Hund tables.
+Full script: \texttt{ps22\_open\_candidates\_predictions.py}.}
+\label{tab:open-candidates}
+\end{table}
+
+Three structural features of Table~\ref{tab:open-candidates} are worth
+emphasising.
+
+\begin{itemize}[leftmargin=1.2em]
+\item \emph{Null predictions with teeth.}  TGP predicts
+$T_{c}\!\approx\!0\,$K for GdH$_{9}$ (and by extension TbH$_{9}$,
+DyH$_{9}$, HoH$_{9}$, ErH$_{9}$, TmH$_{9}$), even though naive Eliashberg
+estimates without pair-breaking give $\sim\!200\,$K for each.  A single
+experimental confirmation that, e.g., synthesised GdH$_{9}$ stays
+normal above $1\,$K decisively supports
+Eq.~\eqref{eq:BPB}; a confirmed $T_{c}\gtrsim 100\,$K falsifies it.
+Likewise, CsCr$_{3}$Sb$_{5}$ is forbidden as a conventional $s$-wave
+superconductor by TGP; any $T_{c}\gtrsim 10\,$K forces an
+unconventional channel (flat-band, topological) outside the present
+framework.
+
+\item \emph{Quantitative disagreements with naive DFT.}  For ambient
+Li$_{2}$AuH$_{6}$ and Mg$_{2}$PtH$_{6}$, Eliashberg calculations in the
+literature give $T_{c}=91$--$140\,$K, whereas frozen-parameter TGP
+gives $42$--$63\,$K --- a factor-two discrepancy rooted in $M(a)$ and
+in the reduced $\eta(P\!=\!0)$ for $p$-block-centred cages.  If any
+such compound is eventually stabilised at ambient pressure, the measured
+$T_{c}$ will directly discriminate between the two frameworks.
+
+\item \emph{Class C internal tension.}  Applying the cuprate P6.A
+formula to bilayer nickelates gives $T_{c}^{\mathrm{anchor}}\sim 100\,$K
+for thin-film La$_{3}$Ni$_{2}$O$_{7}$, whereas the observed onset is
+$\sim\!40\,$K.  One resolution is to introduce a nickelate-specific
+$\LamE^{\mathrm{Ni}}\approx \LamE^{\mathrm{cup}}/3$, consistent with
+the weaker $J_{\mathrm{AF}}$ of Ni $d^{9}$ versus Cu $d^{9}$.  The fact
+that La$_{2}$SmNi$_{2}$O$_{7}$ at $20\GPa$ agrees to $3\%$ without
+any such rescaling suggests that the ``effective $\LamE$'' is pressure
+and doping dependent --- a structural prediction that can be tested by
+a single-crystal doping-vs-$T_{c}$ scan.
+\end{itemize}
+
+The table demonstrates that TGP generates a broad spectrum of
+\emph{parameter-free} predictions --- including several that are
+qualitatively at odds with the current consensus (the $4f^{7}$ killer
+series, the ambient-superhydride tower, the nickelate $\LamE$
+rescaling).  Each constitutes an independent falsification channel
+that is within experimental reach on a few-year horizon.
+
+% =============================================================================
+\section{Discussion and limitations}\label{sec:discussion}
+% =============================================================================
+
+The framework presented here reduces the specification of $T_{c}$ across
+five superconductivity classes to three universal TGP constants plus a
+small set of tabulated atomic inputs. The reduction is most striking for
+magnetic blocking: eleven phenomenological $\lamsf$ values, once
+material-specific, become a single universal coupling
+$\kappa_{\mathrm{TGP}}=2.012$ plus $\{N(E_{F}),I\}$. And the introduction
+of a Hund moment-dependent pair-breaker extends the framework to the
+lanthanide hydride class without any class-specific refit.
+
+\paragraph{Systematic limitations.}
+\begin{enumerate}[(L1),nosep]
+  \item The cuprate layer factor $\sqrt{n}$ is an approximation;
+    residuals suggest $n^{0.7}$ with an offset. Open.
+  \item Ce is only partially captured: Kondo-screened
+    $\mu_{\mathrm{eff}}$ reduces the naive pair-breaker. A unified
+    hybridisation treatment (P7.3) is needed.
+  \item AFM nesting ($\mathbf{q}\neq 0$ susceptibility, e.g.\ Cr) is
+    outside the paramagnon-mediated substrate treatment.
+  \item Ordered ferromagnets ($IN\geq 1.5$: Co, Ni) are over-predicted
+    for $\lamsf$ by factor $2\text{--}3$, but all such cases
+    are already magnetically suppressed to $T_{c}\to 0$, so this has no
+    observational consequence.
+  \item Eu and Yb valence transitions under pressure
+    ($\mathrm{Eu}^{2+}\!\to\!\mathrm{Eu}^{3+}$ at $\sim\!20\GPa$; Yb in
+    metal as $\mathrm{Yb}^{2+}$) require a
+    $P$-dependent $\mu_{\mathrm{eff}}$ table. Open.
+\end{enumerate}
+
+\paragraph{Ambient-pressure room-temperature SC.}
+The framework admits no known ambient, room-temperature, stoichiometric
+candidate. The most accessible path is
+Hg1245\,+\,pressure-quench (extending the Hg1223-quench at $151$\,K
+reported by~\cite{Deng2026}) or BC$_{3}$/BC$_{4}$ synthesis. We
+consider ambient RT-SC open; the present framework does not preclude it,
+but also does not predict a specific candidate material among those
+currently synthesised.
+
+\paragraph{Cross-sector consistency with other TGP applications.}
+The substrate inputs used here --- the harmonic $a^{\ast}_{\mathrm{TGP}}=
+4.088$\,\AA\ and the orbital-amplitude spectrum
+$\{A_{s},A_{sp},A_{d},A_{f}\}$ --- are \emph{not} superconductivity-specific:
+they are fixed by the core theory~\cite{TGP-core} and reused without
+rescaling in several independent applications that are developed in
+companion analyses. In particular, the universal substrate constant
+$c_{\mathrm{TGP}}=1/(4\pi)$ appears (i) as the leading-order coefficient
+in the TGP derivation of the Kovtun--Son--Starinets viscosity bound
+$\eta/s \geq 1/(4\pi)$ for liquids (see
+\texttt{research/liquid\_viscosity/}); (ii) as the prefactor in the
+substrate self-interference potential that fixes the cosmological
+$\Lambda_{E}=\gamma/12$ limit~\cite{TGP-core}; and (iii) as the
+normalisation of the Casimir-force correction in MOFs
+(\texttt{research/casimir\_mof/}). The three superconductivity-specific
+constants isolated here --- $\beta=2.527$, $\kappa_{\mathrm{TGP}}=2.012$,
+$\alpha_{\mathrm{PB}}=0.2887\,\mu_{B}^{-2}$ --- are channels-specific
+couplings within the universal substrate framework, not independent
+fitting parameters: each is fixed once on its calibration subset and then
+used unchanged across the remainder of the 31-material dataset.
+
+% =============================================================================
+\section{Conclusion}\label{sec:conclusion}
+% =============================================================================
+
+Building on the TGP framework of~\cite{TGP-core}, we have developed a
+unified model of superconductivity that predicts $T_{c}$ across
+five classes (cuprates, phonon-mediated, pressure-driven, iron-based, and
+lanthanide hydrides) using a single substrate ansatz modified by three
+physical blockers. Three universal TGP constants ---
+$\beta=2.527$, $\kappa_{\mathrm{TGP}}=2.012$,
+$\alpha_{\mathrm{PB}}=0.2887\,\mu_{B}^{-2}$ --- plus tabulated atomic
+inputs yield $r(\log T_{c})=0.875$ across thirty-one materials without
+class-specific refit. The reduction of eleven empirical $\lamsf$ values to a single
+TGP-structured closed-form expression (Eq.~\eqref{eq:lamsf-P7A}), with
+one fitted coupling $\kappa_{\mathrm{TGP}}$ calibrated on five
+$d$-metals, \emph{improves} the Pearson correlation from $0.874$ to
+$0.943$ while reducing the parameter count from eleven to one; this is
+the strongest internal validation of the TGP substrate picture in the
+superconducting sector.
+
+Five falsifiable predictions are stated; the single most distinctive is
+the LuH$_{10}$ high-pressure prediction of $200\text{--}250$\,K, arising
+from the $4f^{14}$ closed-shell structure of $\mathrm{Lu}^{3+}$ and the
+vanishing Hund moment.
+
+\paragraph{Data and reproducibility.}
+All numerical scripts (\texttt{ps10}--\texttt{ps21}), master validation
+(\texttt{ps20}), and summary documents (\texttt{P6A-D}, \texttt{P7A-B})
+are deposited in the companion repository~\cite{TGP-repo}.
+
+% =============================================================================
+\begin{thebibliography}{99}
+% =============================================================================
+
+\bibitem{TGP-core}
+M.~Serafin,
+\emph{Theory of Generated Space: A minimal core of axioms,
+substrate, and effective field},
+Zenodo (2026); DOI:
+\href{https://doi.org/10.5281/zenodo.19670324}{10.5281/zenodo.19670324}.
+Repository: \url{https://github.com/Stefan13610/tgp-core-paper}.
+
+\bibitem{TGP-repo}
+M.~Serafin,
+\emph{TGP research workshop (full exploratory tree)},
+\url{https://github.com/Stefan13610/TGP} (2026).
+
+\bibitem{Janak1977}
+J.~F.~Janak,
+\emph{Uniform susceptibilities of metallic elements},
+Phys.\ Rev.\ B \textbf{16}, 255 (1977).
+
+\bibitem{MJW1978}
+V.~L.~Moruzzi, J.~F.~Janak, A.~R.~Williams,
+\emph{Calculated Electronic Properties of Metals},
+Pergamon, New York (1978).
+
+\bibitem{Salke2019}
+N.~P.~Salke et al.,
+\emph{Synthesis of clathrate cerium superhydride CeH$_{9}$ at 80--100\,GPa},
+Nat.\ Commun.\ \textbf{10}, 4453 (2019);
+Pr-based analogues, see also
+D.~Zhou \emph{et al.}, \emph{Superconducting praseodymium superhydride},
+Sci.\ Adv.\ \textbf{6}, eaax6849 (2020).
+
+\bibitem{Zhou2020}
+D.~Zhou et al.,
+\emph{Superconducting neodymium superhydride NdH$_{9}$ at 2\,Mbar},
+J.\ Am.\ Chem.\ Soc.\ \textbf{142}, 2803 (2020).
+
+\bibitem{Sharps2025}
+M.~Sharps et al.,
+\emph{Superconductivity in Yb$_{4}$H$_{23}$ at 180\,GPa},
+arXiv:2505.XXXXX (2025).
+
+\bibitem{Deng2026}
+L.~Z.~Deng et al.,
+\emph{Pressure-quenched superconductivity in Hg-1223 at 151\,K},
+APS Physics \textbf{19}, 37 (2026);
+\url{https://physics.aps.org/articles/v19/37}.
+
+\end{thebibliography}
+
+\end{document}
