@@ -1,9 +1,12 @@
 # Theory of Generated Space — Superconductivity closure
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19670557.svg)](https://doi.org/10.5281/zenodo.19670557)
+
 This repository accompanies the preprint:
 
 > **Superconductivity closure: a TGP-structured $T_c$ formula across five families**
 > M. Serafin, 2026.
+> Zenodo DOI [10.5281/zenodo.19670557](https://doi.org/10.5281/zenodo.19670557).
 
 It is the superconductivity companion to the TGP core paper:
 
@@ -88,9 +91,37 @@ paper-aligned snapshot for the superconductivity closure only.
 
 ## Citation
 
-Once Zenodo mints a DOI for this repository, please cite it alongside the
-core-paper DOI. The `.zenodo.json` file contains the machine-readable
-metadata Zenodo uses on each release.
+Please cite both DOIs together:
+
+- **This repository (SC closure):** [10.5281/zenodo.19670557](https://doi.org/10.5281/zenodo.19670557)
+- **Core paper:** [10.5281/zenodo.19670324](https://doi.org/10.5281/zenodo.19670324)
+
+BibTeX:
+
+```bibtex
+@misc{Serafin2026TGPSC,
+  author       = {Serafin, Mateusz},
+  title        = {{Superconductivity closure: a TGP-structured $T_c$
+                   formula across five families}},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.19670557},
+  url          = {https://doi.org/10.5281/zenodo.19670557},
+}
+
+@misc{Serafin2026TGPCore,
+  author       = {Serafin, Mateusz},
+  title        = {{Theory of Generated Space: A minimal core of axioms,
+                   substrate, and effective field}},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.19670324},
+  url          = {https://doi.org/10.5281/zenodo.19670324},
+}
+```
+
+The `.zenodo.json` file contains the machine-readable metadata Zenodo
+uses on each release.
 
 ## License
 
