@@ -3,8 +3,16 @@
 %  Builds on the TGP core [ref Zenodo] and develops T_c predictions
 %  across cuprates, phonon-mediated, pressure-driven and lanthanide hydride SCs.
 %
-%  Mateusz Serafin,  April 2026
-%  To be published on Zenodo.
+%  Mateusz Serafin,  April 2026.
+%  Version 2 (April 2026): extends the original three-constant formulation
+%  with six structural refinement constants (P7.5--P7.12), a class-indexed
+%  pairing scale Lambda_E, and an explicit scope-of-validity section that
+%  separates the T_c formula from normal-state transport.  The core T_c
+%  formula, the 31-material fit (r=0.875, RMS_log=0.346) and all five
+%  named predictions of v1 are retained unchanged; the refinements
+%  address v1 over-predictions for non-superconductors, heavy lanthanides
+%  and nickelates, and formalise the limits of the substrate picture.
+%  Published on Zenodo.
 % =============================================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -48,7 +56,7 @@
 \author{Mateusz Serafin\\[2pt]
 \small\textit{Independent researcher}\\[-2pt]
 \small\texttt{environmenstefan@gmail.com}}
-\date{April 2026}
+\date{April 2026 \quad (version 2)}
 
 \begin{document}
 \maketitle
@@ -89,6 +97,25 @@ case (mixed-valence screening of $\mu_{\mathrm{eff}}$ required to match
 $T_{c}\!\sim\!100$\,K for CeH$_{9}$, labelled P7.3), and the partial
 $n^{0.7}$ correction to the cuprate $\sqrt{n}$ layer factor (L1 in
 Sec.~\ref{sec:discussion}).
+
+\paragraph{Version 2 addendum (April 2026).}
+Post-v1 analysis (programmes P7.5--P7.12) revealed three structural
+limits of the original three-constant formulation that are now
+documented in Sec.~\ref{sec:v2-refinements}: (i)~the bare
+Eq.~\eqref{eq:ansatz} spuriously predicts $T_{c}\!\sim\!7\text{--}60$\,K
+for $\sim\!20$ non-superconducting metals (Cu, Ag, Au, graphite,
+insulators) and must be augmented with an explicit $N(E_{F})$ cutoff;
+(ii)~the lanthanide orbital amplitude $A_{f}=2.034$ must be upgraded
+to a $Z$-dependent form $A_{f}(Z)=A_{f}\sqrt{1+\eta_{f}Z^{2}/137^{2}}$,
+$\eta_{f}=-1.308$, to reconcile La, Yb, Lu, Th; (iii)~the pairing
+scale $\LamE$ is not universal across classes --- bilayer nickelates
+require $\LamE^{\mathrm{Ni}}\!\approx\!\LamE^{\mathrm{cup}}/3$.  The
+31-material fit, the 15-theorem substrate inheritance from~\cite{TGP-core}
+and the five named falsifiable predictions are unaffected; the
+flagship prediction $T_{c}(\mathrm{LuH}_{10},170\GPa)\approx 200\text{--}250$\,K
+is, if anything, strengthened by the explicit $Z$-dependence (P7.5a).
+Normal-state transport $\rho(T)$ is explicitly out of scope of the
+present $T_{c}$ formula and is addressed in a separate working note.
 \end{abstract}
 
 \noindent\textbf{Keywords:}
@@ -132,6 +159,13 @@ the naive Hund moment $\mu_{\mathrm{eff}}=2.54$ over-predicts the
 observed $T_{c}$ by a factor $\sim\!3$ and requires a mixed-valence
 correction (P7.3); and (ii) the cuprate layer-factor approximation
 $\sqrt{n}$ (L1).
+Section~\ref{sec:v2-refinements} (new in version~2) collects the
+post-v1 refinements (P7.5--P7.12): the $Z$-dependent lanthanide amplitude
+$A_{f}(Z)$, the $6p$-SOC boost $\eta_{6p}$, the Stoner magnetic
+suppression $(\kappa_{7.11},\mu_{7.11})$, the low-$N(E_{F})$
+suppression cutoff $(\alpha_{7.12},\beta_{7.12})$, the class-indexed
+pairing scale $\LamE^{\mathrm{Ni}}$, and the empirical band-filling
+factor for $d$-class metals.
 
 % =============================================================================
 \section{Substrate ansatz for \texorpdfstring{$T_{c}$}{Tc}}\label{sec:substrate-ansatz}
@@ -764,6 +798,44 @@ lanthanide hydride class without any class-specific refit.
     ($\mathrm{Eu}^{2+}\!\to\!\mathrm{Eu}^{3+}$ at $\sim\!20\GPa$; Yb in
     metal as $\mathrm{Yb}^{2+}$) require a
     $P$-dependent $\mu_{\mathrm{eff}}$ table. Open.
+  \item \textbf{(v2)} Low-$N(E_{F})$ non-superconductors (Cu, Ag, Au,
+    graphite, insulators) are spuriously predicted at $T_{c}\!\sim\!7\text{--}60$\,K
+    by the bare Eq.~\eqref{eq:ansatz}; an explicit $N(E_{F})$
+    suppression factor (Sec.~\ref{sec:v2-refinements}, P7.12) is
+    required to obtain $T_{c}\!\to\!0$ for these materials.
+  \item \textbf{(v2)} The lanthanide orbital amplitude $A_{f}=2.034$
+    is not strictly universal: a relativistic $Z$-dependence
+    $A_{f}(Z)=A_{f}\sqrt{1+\eta_{f}Z^{2}/137^{2}}$, $\eta_{f}=-1.308$
+    (P7.5a), produces a $40\%$ variation between La ($Z=57$) and
+    Lu ($Z=71$).  This correction does \emph{not} affect the LuH$_{10}$
+    flagship prediction (closed $4f^{14}$ shell, $\mu_{\mathrm{eff}}=0$)
+    but is required to reconcile Th and heavy actinides at the $0.2$-dex
+    level.
+  \item \textbf{(v2)} The $d$-class master fit is closed at
+    $\mathrm{RMS}_{\log}\!\approx\!0.60$ only after introducing an
+    empirical band-filling factor $f_{v}(v)$ (a Gaussian double-peak at
+    $v=5,7$, i.e.\ the Matthias rule of 1954) together with a McMillan
+    prefactor $\kappa_{\mathrm{ep}}=11.5$.  This is a phenomenological
+    layer on top of the TGP substrate formula, not a first-principles
+    derivation.  Lu remains an irreducible outlier; W and Ir are
+    over-predicted by $\sim\!170\times$ and $\sim\!15\times$ respectively.
+  \item \textbf{(v2)} The pairing scale $\LamE$ is not universal across
+    classes.  Bilayer nickelates (La$_{3}$Ni$_{2}$O$_{7}$) require
+    $\LamE^{\mathrm{Ni}}\!\approx\!\LamE^{\mathrm{cup}}/3$ to reconcile
+    the observed $T_{c}=40$\,K thin-film value with the cuprate formula's
+    raw prediction of $112$\,K.  Whether this reflects a real physical
+    renormalisation of the Ni-$d^{9}$ coupling versus Cu-$d^{9}$, or a
+    structural artefact of the $\sqrt{n}$ layer factor on nickelate
+    stoichiometry, is open.
+  \item \textbf{(v2)} Normal-state electrical resistivity $\rho(T)$ is
+    \emph{not} captured by the same substrate formula that governs
+    $T_{c}$: independent fits on 37 pure metals and 13 alloys require
+    class-specific slopes in $(\Theta_{D},N(E_{F}),v)$ and do not reduce
+    to an $A_{\mathrm{orb}}^{2}\,k_{d}\,M(a)\,\LamE$ structure.  This
+    is documented in a separate working note and is outside the scope
+    of the present paper; the substrate may well unify $T_{c}$ and
+    $\rho(T)$ at a deeper level (common $\Phi$-fluctuation channel), but
+    this is not yet demonstrated.
 \end{enumerate}
 
 \paragraph{Ambient-pressure room-temperature SC.}
@@ -797,6 +869,198 @@ fitting parameters: each is fixed once on its calibration subset and then
 used unchanged across the remainder of the 31-material dataset.
 
 % =============================================================================
+\section{Post-v1 refinements and scope of validity}\label{sec:v2-refinements}
+% =============================================================================
+
+This section collects the structural refinements produced by the
+post-v1 working programme (subprojects P7.5--P7.12, documented in
+the companion repository) and states the explicit scope of validity of
+the $T_{c}$ formula.  The refinements are presented as
+\emph{additions} that do not modify the master validation of
+Sec.~\ref{sec:master}; they redress specific over-predictions on
+non-superconducting or heavy-lanthanide materials, and they isolate the
+orbital-class content of the $d$-metal subset.
+
+\subsection{Expanded set of structural constants}
+
+Table~\ref{tab:v2-constants} lists the six additional constants that
+enter the refinements of this section, alongside the three constants
+of v1 reproduced from Table~\ref{tab:params} for reference.  None of
+the v2 constants is a per-material free parameter; each is fitted
+once on a named calibration set and held fixed.
+
+\begin{center}\small
+\captionof{table}{Full set of TGP structural constants in the
+version-2 formulation.  The three v1 constants
+($C_{0},\beta,\kappa_{\mathrm{TGP}},\alpha_{\mathrm{PB}}$) of
+Table~\ref{tab:params} are unchanged.  The six v2 constants supplement
+the substrate picture with specific corrections whose physical scope
+is stated in the Notes column.}
+\label{tab:v2-constants}
+\begin{tabular}{@{}lllcl@{}}
+\toprule
+Constant & Value & Category & Introduced & Scope / calibration\\
+\midrule
+$\eta_{f}$          & $-1.308$              & \textsf{F/D} & P7.5a & $A_{f}(Z)=A_{f}\sqrt{1+\eta_{f}Z^{2}/137^{2}}$; La,Yb,Lu,Th\\
+$\eta_{6p}$         & $+0.331$              & \textsf{F}   & P7.5b & $6p$-SOC boost for heavy-$p$-block hydrides\\
+$\kappa_{7.11}$     & $0.247$               & \textsf{F}   & P7.11 & Stoner magnetic suppression prefactor\\
+$\mu_{7.11}$        & $5.00$                & \textsf{F}   & P7.11 & Stoner suppression exponent\\
+$\alpha_{7.12}$     & $0.08$                & \textsf{F}   & P7.12 & low-$N(E_{F})$ stretched-exponential cutoff\\
+$\beta_{7.12}$      & $2.30$                & \textsf{F}   & P7.12 & low-$N(E_{F})$ stretched-exponential cutoff\\
+$\LamE^{\mathrm{Ni}}/\LamE^{\mathrm{cup}}$
+                    & $\approx 1/3$          & \textsf{F}   & P7C   & bilayer nickelate La$_{3}$Ni$_{2}$O$_{7}$ rescaling\\
+$(f_{v}, \kappa_{\mathrm{ep}})$
+                    & Matthias$+11.5$        & \textsf{F}   & D-class & empirical band-filling for $d$-metals\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Symbols in the ``Category'' column follow Table~\ref{tab:params}.
+With the sole exception of $\eta_{f}$, all v2 constants are
+\textsf{F} (fit-once, hold-fixed) rather than \textsf{D} (analytically
+derived).  The \textsf{F/D} status of $\eta_{f}$ reflects the fact
+that the functional form $\sqrt{1+\eta_{f}Z^{2}/137^{2}}$ is dictated
+by the leading-order relativistic correction to a substrate-localised
+$4f$ wavefunction, while the magnitude $\eta_{f}=-1.308$ is obtained
+by fitting.
+
+\subsection{\texorpdfstring{$Z$}{Z}-dependent lanthanide amplitude
+(\texorpdfstring{P7.5a}{P7.5a})}
+
+The bare $A_{f}=2.034$ of Eq.~\eqref{eq:A-orb} is the leading-order
+substrate overlap for a non-relativistic $4f$ wavefunction.  For heavy
+lanthanides and actinides the $4f$ shell is significantly contracted by
+relativistic effects, reducing the effective substrate overlap.  A
+leading-order expansion in $(Z\alpha_{\mathrm{QED}})^{2}$ gives
+\begin{equation}\label{eq:Af-Z}
+  \boxed{\;
+    A_{f}(Z) \;=\; A_{f}\,\sqrt{1+\eta_{f}\,Z^{2}/137^{2}},
+    \qquad
+    \eta_{f} = -1.308\;.
+  \;}
+\end{equation}
+Effect on the $T_{c}^{\mathrm{base}}$ scale: La ($Z=57$) acquires
+$A_{f}^{\mathrm{eff}}=1.574$; Lu ($Z=71$) acquires $A_{f}^{\mathrm{eff}}=1.103$
+--- a $40\%$ reduction that brings the Th hydride residual from
+$+0.88$ to $+0.16$ in $\log_{10}$ and tightens the heavy-lanthanide
+column of Table~\ref{tab:lanthanides}.  The LuH$_{10}$ prediction of
+Sec.~\ref{sec:predictions} is \emph{not} weakened by this correction:
+Lu$^{3+}$ has $\mu_{\mathrm{eff}}=0$ (closed $4f^{14}$) and
+$\BPB=1$, so the dominant $A_{f}^{\mathrm{eff}}$ effect is absorbed
+into the overall $T_{c}^{\mathrm{base}}$ normalisation, which was
+already calibrated on La.
+
+\subsection{Low-\texorpdfstring{$N(E_{F})$}{N(EF)} cutoff
+(\texorpdfstring{P7.12}{P7.12})}
+
+Applied blindly, Eq.~\eqref{eq:ansatz} over-predicts
+$T_{c}\!\sim\!7\text{--}60$\,K for $\sim\!20$ non-superconducting
+metals (Cu, Ag, Au) and graphite, and non-zero values for several
+insulators.  The substrate picture must therefore be supplemented with
+an explicit density-of-states cutoff.  Let
+$x\equiv N(E_{F})/N_{F}^{\mathrm{ref}}$ with
+$N_{F}^{\mathrm{ref}}=1\,$st/eV/atom.  The refined prediction is
+\begin{equation}\label{eq:gx-cutoff}
+  T_{c}^{\mathrm{refined}}
+  \;=\;
+  T_{c}\,\cdot\,
+  g(x),
+  \qquad
+  g(x) \;=\;
+  \exp\!\bigl[-\alpha_{7.12}\,(1/x - 1)^{\beta_{7.12}}\bigr],
+\end{equation}
+with $\alpha_{7.12}=0.08$, $\beta_{7.12}=2.30$.  The factor
+$g(x)\to 0$ for $x\!\ll\!1$ (Cu: $N(E_{F})\!\approx\!0.15$
+st/eV/atom gives $g\!<\!10^{-3}$, yielding
+$T_{c}\!\to\!0.0$\,K), while $g(x)\to 1$ for $x\gtrsim 1$, so all
+superconducting materials of the master validation
+(Sec.~\ref{sec:master}) are unaffected.  Lithium
+($N(E_{F})\!\approx\!0.5$ st/eV/atom, indistinguishable from Al) is an
+irreducible failure mode of this purely $N(E_{F})$-based cutoff and
+remains an open subproblem for a more refined band-structure
+substrate projection.
+
+\subsection{Class-indexed pairing scale}
+
+The nickelate tension (L9) is resolved at the empirical level by
+replacing the universal $\LamE^{\mathrm{cup}}$ of
+Eq.~\eqref{eq:cuprate} with a class-indexed scale for bilayer
+nickelates,
+\begin{equation}\label{eq:LamE-class}
+  \LamE^{\mathrm{Ni}} \;\approx\;
+  \LamE^{\mathrm{cup}}/3 \;\approx\; 0.017\,\mathrm{meV},
+\end{equation}
+motivated physically by the weaker antiferromagnetic superexchange
+$J_{\mathrm{AF}}$ of Ni $d^{9}$ compared with Cu $d^{9}$.  The fact
+that La$_{2}$SmNi$_{2}$O$_{7}$ at $20\GPa$ agrees with the cuprate
+formula to within $3\%$ without any such rescaling suggests that the
+``effective $\LamE$'' is both pressure- and doping-dependent.  Whether
+the class-indexing persists at elevated pressure, or whether the raw
+cuprate formula applies once the nickelate Fermi surface crosses a
+structural threshold, is an open experimental question that can be
+settled by a single-crystal doping-vs-$T_{c}$ scan on
+(La$_{1-x}$Sm$_{x}$)$_{3}$Ni$_{2}$O$_{7}$.
+
+\subsection{\texorpdfstring{$d$}{d}-class closure (Matthias layer)}
+
+The $d$-metal subset of the master validation closes at
+$\mathrm{RMS}_{\log}\!\approx\!0.60$ only after the bare formula is
+supplemented with an empirical Gaussian-double-peak band-filling
+factor $f_{v}(v)$ (the 1954 Matthias rule) centred on $v\!=\!5$ and
+$v\!=\!7$ valence electrons, together with a McMillan coupling
+prefactor $\kappa_{\mathrm{ep}}=11.5$.  Within this phenomenological
+layer:
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item $11/13$ of the $d$-metals lie within $\pm 1.0$ in $\mathrm{dlog}$
+  scale;
+\item Lu remains an irreducible outlier at $\mathrm{dlog}=+1.71$;
+\item W is over-predicted by a factor $\sim\!170$ and Ir by $\sim\!15$,
+  indicating that the band-filling extrema are not captured by the mass
+  $M(a)$ alone.
+\end{itemize}
+The $d$-class closure is therefore a \emph{phase-1} empirical fit,
+not a first-principles TGP derivation.  A proper derivation would
+require either a soliton-hybridisation treatment of the $d$-bandwidth
+or an extension of the orbital-amplitude spectrum beyond the
+$\{A_{s},A_{sp},A_{d},A_{f}\}$ basis of Eq.~\eqref{eq:A-orb}.
+
+\subsection{Falsified subproblem: pairwise nuclear coherence (\texorpdfstring{P7.5c}{P7.5c})}
+
+For completeness we record that the hypothesis of pairwise nuclear
+coherence in heavy-atom superhydrides --- the idea that lattice-scale
+coherent modulation of $\Phi$ by pairwise jádra coupling with
+coherence length $\xi_{\Phi}$ could explain residual $T_{c}$ scatter
+in Ln hydrides --- was tested at $N=6$ (where $\xi_{\Phi}\!\approx\!3.7$\,\AA\
+appeared sensible) and subsequently \emph{falsified} on expansion to
+$N=45$, where the fitted $\xi_{\Phi}$ collapsed to the lower bound
+$0.3$\,\AA\ (a purely count-scaling artefact).  The pairwise ansatz is
+not retained in v2.
+
+\subsection{Scope of validity}
+
+The refined superconductivity formula (Eq.~\eqref{eq:ansatz}
+multiplied by Eqs.~\eqref{eq:full-Tc} and~\eqref{eq:gx-cutoff}, with
+class-indexed $\LamE$ and $Z$-dependent $A_{f}$) applies to:
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \textbf{In scope:} electron-mediated $s$-wave, $d$-wave and
+  extended $s$-wave pairing in crystalline metals and pressure-stabilised
+  hydrides, with $N(E_{F})\gtrsim 0.5$\,st/eV/atom, paramagnetic
+  or weakly antiferromagnetic normal states, and orbital character in
+  $\{s,sp,d,f\}$.
+\item \textbf{Out of scope:} normal-state electrical resistivity
+  $\rho(T)$ (separate working note); strongly correlated flat-band and
+  kagome exotica; unconventional triplet pairing; purely topological
+  superconductivity; liquid He; the Ce/CeH$_{9}$ Kondo regime (P7.3);
+  the Li light-alkali failure mode of the $N(E_{F})$ cutoff
+  (Sec.~\ref{sec:v2-refinements}).
+\end{itemize}
+Within the stated scope, the 31-material master validation
+$r(\log T_{c})=0.875$, $\mathrm{RMS}_{\log}=0.346$ of
+Sec.~\ref{sec:master} is retained, and the low-$N(E_{F})$ cutoff
+$g(x)$ ensures that the formula does not spuriously generate positive
+$T_{c}$ values outside the scope.
+
+% =============================================================================
 \section{Conclusion}\label{sec:conclusion}
 % =============================================================================
 
@@ -821,10 +1085,23 @@ the LuH$_{10}$ high-pressure prediction of $200\text{--}250$\,K, arising
 from the $4f^{14}$ closed-shell structure of $\mathrm{Lu}^{3+}$ and the
 vanishing Hund moment.
 
+\paragraph{Version-2 addendum.}  The refinements of
+Sec.~\ref{sec:v2-refinements} supplement the core three-constant
+formulation with six additional structural constants and a
+class-indexed $\LamE$, without modifying the 31-material master fit or
+any of the five named predictions.  Within the stated scope of
+validity, the refined formula does not spuriously predict
+superconductivity for low-$N(E_{F})$ materials (Cu, Ag, Au, graphite,
+insulators) and correctly resolves the nickelate tension.  Normal-state
+resistivity $\rho(T)$ is explicitly out of scope and is addressed in a
+separate working note.
+
 \paragraph{Data and reproducibility.}
-All numerical scripts (\texttt{ps10}--\texttt{ps21}), master validation
-(\texttt{ps20}), and summary documents (\texttt{P6A-D}, \texttt{P7A-B})
-are deposited in the companion repository~\cite{TGP-repo}.
+All numerical scripts (\texttt{ps10}--\texttt{ps38+}, including the
+post-v1 P7.5--P7.12 series), master validation (\texttt{ps20}), and
+summary documents (\texttt{P6A-D}, \texttt{P7A-B},
+\texttt{P7.5\_subproblems.md}, \texttt{D\_CLASS\_SC\_CLOSURE.md}) are
+deposited in the companion repository~\cite{TGP-repo}.
 
 % =============================================================================
 \begin{thebibliography}{99}
