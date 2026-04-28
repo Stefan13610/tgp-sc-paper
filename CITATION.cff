@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+type: software
+title: "Superconductivity closure: a TGP-structured T_c formula across five families"
+abstract: >-
+  Preprint and supporting numerical material for the TGP superconductivity
+  closure paper (v2, April 2026), companion to the TGP core paper. A closed-form
+  expression for T_c is calibrated on a five-d-metal subset and extended across
+  cuprates, MgB2, hydrides and A15. The 31-material master fit yields
+  r(log T_c) = 0.875, RMS_log = 0.346. Three universal structural constants
+  (kappa_TGP ~ 2.012, beta ~ 2.527, alpha_PB ~ 0.2887 mu_B^-2) are inherited
+  from the core theory. v2 introduces six structural refinement constants
+  (eta_f, eta_6p, kappa/mu_7.11, alpha/beta_7.12, Lambda_E^Ni) covering
+  L6-L10 sub-problems. Five named falsifiable predictions are pre-registered:
+  LuH10@170GPa, Hg1245/SrTiO3, FeSe/BaTiO3, YbH9@300GPa, SmH9@150GPa.
+authors:
+  - family-names: Serafin
+    given-names: Mateusz
+    affiliation: Independent researcher
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.19670557
+    description: Zenodo DOI of this work
+  - type: doi
+    value: 10.5281/zenodo.19670324
+    description: TGP core paper (prerequisite)
+license: CC-BY-4.0
+keywords:
+  - superconductivity
+  - high-Tc
+  - hydrides
+  - cuprates
+  - generated space
+  - TGP
+  - scalar field
+  - Tc formula
+  - Eliashberg
+  - structural closure
+url: "https://doi.org/10.5281/zenodo.19670557"
+repository-code: "https://github.com/Stefan13610/tgp-sc-paper"
+references:
+  - type: article
+    title: "Theory of Generated Space: A minimal core of axioms, substrate, and effective field"
+    doi: 10.5281/zenodo.19670324
+    authors:
+      - family-names: Serafin
+        given-names: Mateusz
+  - type: software
+    title: "TGP — full research workshop"
+    url: "https://github.com/Stefan13610/TGP"
+    authors:
+      - family-names: Serafin
+        given-names: Mateusz

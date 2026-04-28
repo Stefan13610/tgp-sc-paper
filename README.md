@@ -136,6 +136,49 @@ This repository is a deliberately narrow slice:
 That is where development happens. This repository is the stable,
 paper-aligned snapshot for the superconductivity closure only.
 
+## Audit trail (post-Phase 3)
+
+The deposit at DOI [10.5281/zenodo.19670557](https://doi.org/10.5281/zenodo.19670557)
+is the immutable timestamped record (v2, April 2026). Subsequent in-repo audit material:
+
+- [`research/POST_PHASE3_NOTE_2026-04-28.md`](research/POST_PHASE3_NOTE_2026-04-28.md)
+  — 2026-04-28 deep-scan audit. **Verdict: clean — no impact.** The v2
+  deposit already incorporated the L6–L10 refinements and is structurally
+  orthogonal to the Phase 3 UV-completion synthesis matrix. The
+  31-material master fit ($r = 0.875$, $\text{RMS}_{\log} = 0.346$),
+  the three universal constants $(\kappa_\text{TGP}, \beta, \alpha_\text{PB})$,
+  and the five named falsifiable $T_c$ predictions are unchanged.
+
+## Falsification entry points
+
+The full prediction registry — falsification target, experimental horizon,
+DOI of the flask that pre-registered each prediction — lives in the workshop
+master at
+[`TGP_v1/PREDICTIONS_REGISTRY.md`](https://github.com/Stefan13610/TGP/blob/main/TGP_v1/PREDICTIONS_REGISTRY.md).
+
+Quick pointer to the predictions sourced from this paper:
+
+**Five named SC-family predictions** (high-pressure hydrides, cuprate-on-substrate, FeSe-on-substrate):
+
+- **LuH₁₀** at 170 GPa: $T_c \approx$ 200–250 K
+- **Hg1245 / SrTiO₃**: $T_c \approx$ 178 K
+- **FeSe / BaTiO₃**: $T_c \approx$ 47 K
+- **YbH₉** at 300 GPa: $T_c \approx$ 38 K
+- **SmH₉** at 150 GPa: $T_c \approx$ 100 K
+
+Each is falsifiable by direct synthesis-and-measurement; the formula that
+generates them is calibrated only on the v1 31-material master fit, so any
+material that lies outside the structural envelope is a clean falsification.
+
+**v2 structural refinement constants** (§11): $\eta_f = -1.308$,
+$\eta_{6p} = +0.331$, $(\kappa_{7.11}, \mu_{7.11}) = (0.247, 5.00)$,
+$(\alpha_{7.12}, \beta_{7.12}) = (0.08, 2.30)$, $\Lambda_E^\text{Ni} \approx
+\Lambda_E^\text{cup}/3$ — each is a structural lock falsifiable by the
+material classes listed in §11.
+
+**Out-of-scope** (L10, deferred): normal-state resistivity $\rho(T)$ slopes —
+class-specific, not reducible to the substrate $T_c$ formula.
+
 ## Citation
 
 Please cite both DOIs together:
